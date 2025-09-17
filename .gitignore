@@ -1,0 +1,38 @@
+# .gitignore (root)
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+bin/
+obj/
+out/
+
+# Node / Angular
+node_modules/
+dist/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Angular cache
+**/.angular/
+**/.angular_cache/
+**/.webpack/
+**/.cache/
+
+# Editors
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# secrets / local settings
+appsettings.Development.json
+secrets.json
