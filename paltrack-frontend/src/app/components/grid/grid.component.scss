@@ -1,0 +1,272 @@
+.grid-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #040607;
+
+  h1 {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+  }
+
+  .grid-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &.btn-primary {
+        background-color: #3498db;
+        color: white;
+
+        &:hover {
+          background-color: #2980b9;
+        }
+      }
+
+      &.btn-secondary {
+        background-color: #95a5a6;
+        color: white;
+
+        &:hover {
+          background-color: #7f8c8d;
+        }
+      }
+
+      i {
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+.grid-wrapper {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  border: 1px solid #e9ecef;
+
+  ::ng-deep {
+    .dx-datagrid {
+      border: none;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+      .dx-datagrid-headers {
+        background-color: #f8f9fa;
+        border-bottom: 2px solid #e9ecef;
+
+        .dx-header-row {
+          background-color: #f8f9fa;
+
+          .dx-datagrid-table .dx-row > td {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: 600;
+            color: #495057;
+            padding: 12px 8px;
+          }
+        }
+      }
+
+      .dx-datagrid-rowsview {
+        .dx-row {
+          &:hover {
+            background-color: #f8f9fa !important;
+          }
+
+          &.dx-row-alt {
+            background-color: #fdfdfd;
+          }
+
+          .dx-datagrid-table .dx-row > td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #f1f3f4;
+            vertical-align: middle;
+          }
+        }
+
+        .dx-selection {
+          background-color: #e3f2fd !important;
+        }
+      }
+
+      .dx-datagrid-pager {
+        background-color: #f8f9fa;
+        border-top: 1px solid #e9ecef;
+        padding: 10px;
+
+        .dx-pages .dx-page {
+          margin: 0 2px;
+          border-radius: 4px;
+
+          &.dx-selection {
+            background-color: #3498db;
+            color: white;
+          }
+        }
+      }
+
+      .dx-datagrid-search-panel {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #e9ecef;
+        padding: 10px;
+
+        .dx-texteditor {
+          border-radius: 6px;
+          border: 1px solid #ced4da;
+
+          &.dx-state-focused {
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+          }
+        }
+      }
+
+      .dx-datagrid-filter-row {
+        background-color: #f8f9fa;
+
+        .dx-texteditor {
+          border: 1px solid #ced4da;
+          border-radius: 4px;
+
+          &.dx-state-focused {
+            border-color: #3498db;
+          }
+        }
+      }
+    }
+  }
+}
+
+.grid-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  margin-top: 0;
+  border-radius: 0 0 8px 8px;
+
+  .selected-info {
+    color: #6c757d;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border: 1px solid #f5c6cb;
+}
+
+// Custom status badges
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &.status-active {
+    background-color: #d4edda;
+    color: #155724;
+  }
+
+  &.status-inactive {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+
+  &.status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+
+  &.status-default {
+    background-color: #e2e3e5;
+    color: #383d41;
+  }
+}
+
+.active-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  &.active {
+    background-color: #d4edda;
+    color: #155724;
+  }
+
+  &.inactive {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+}
+
+// Icon placeholders
+i {
+  &.icon-refresh::before { content: '🔄'; }
+  &.icon-filter::before { content: '🔍'; }
+  &.icon-expand::before { content: '📂'; }
+  &.icon-collapse::before { content: '📁'; }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .grid-container {
+    padding: 0.5rem;
+  }
+
+  .grid-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+
+    .grid-actions {
+      width: 100%;
+      justify-content: flex-start;
+    }
+  }
+
+  .grid-wrapper {
+    ::ng-deep {
+      .dx-datagrid {
+        .dx-datagrid-headers .dx-header-row .dx-datagrid-table .dx-row > td,
+        .dx-datagrid-rowsview .dx-row .dx-datagrid-table .dx-row > td {
+          padding: 8px 4px;
+          font-size: 0.85rem;
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,159 @@
+<div class="grid-container">
+  <div class="grid-header">
+    <h1>Data Grid</h1>
+    <div class="grid-actions">
+      <button class="btn btn-primary" (click)="refreshGrid()">
+        <i class="icon-refresh"></i> Refresh
+      </button>
+      <button class="btn btn-secondary" (click)="clearFilter()">
+        <i class="icon-filter"></i> Clear Filters
+      </button>
+      <button class="btn btn-secondary" (click)="expandAllGroups()">
+        <i class="icon-expand"></i> Expand All
+      </button>
+      <button class="btn btn-secondary" (click)="collapseAllGroups()">
+        <i class="icon-collapse"></i> Collapse All
+      </button>
+    </div>
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="grid-wrapper">
+    <dx-data-grid
+      #dataGrid
+      [dataSource]="dataSource"
+      [allowColumnReordering]="allowColumnReordering"
+      [allowColumnResizing]="allowColumnResizing"
+      [columnAutoWidth]="columnAutoWidth"
+      [showBorders]="showBorders"
+      [showRowLines]="showRowLines"
+      [showColumnLines]="showColumnLines"
+      [rowAlternationEnabled]="rowAlternationEnabled"
+      [hoverStateEnabled]="hoverStateEnabled"
+      keyExpr="id"
+      (onExporting)="onExporting($event)"
+      (onRowInserted)="onRowInserted($event)"
+      (onRowUpdated)="onRowUpdated($event)"
+      (onRowRemoved)="onRowRemoved($event)">
+
+      <dxo-paging
+        [enabled]="pagingEnabled"
+        [pageSize]="pageSize">
+      </dxo-paging>
+
+      <dxo-pager
+        [showPageSizeSelector]="true"
+        [allowedPageSizes]="pageSizes"
+        [showInfo]="true">
+      </dxo-pager>
+
+      <dxo-remote-operations
+        [paging]="true"
+        [sorting]="true"
+        [filtering]="true"
+        [grouping]="false">
+      </dxo-remote-operations>
+
+      <dxo-search-panel
+        [visible]="true"
+        [width]="240"
+        placeholder="Search...">
+      </dxo-search-panel>
+
+      <dxo-filter-row [visible]="filterRowVisible"></dxo-filter-row>
+      <dxo-header-filter [visible]="headerFilterVisible"></dxo-header-filter>
+
+      <dxo-grouping [autoExpandAll]="groupingAutoExpandAll"></dxo-grouping>
+      <dxo-group-panel [visible]="true"></dxo-group-panel>
+
+      <dxo-selection
+        [mode]="selectionMode"
+        [showCheckBoxesMode]="showCheckBoxesMode">
+      </dxo-selection>
+
+      <dxo-export
+        [enabled]="exportEnabled"
+        fileName="GridData">
+      </dxo-export>
+
+      <dxo-column-chooser [enabled]="true"></dxo-column-chooser>
+
+      <dxo-state-storing
+        [enabled]="true"
+        type="localStorage"
+        storageKey="gridState">
+      </dxo-state-storing>
+
+      <dxi-column
+        dataField="category"
+        caption="Category"
+        dataType="string"
+        [allowSorting]="true"
+        [allowFiltering]="true"
+        [allowGrouping]="true">
+      </dxi-column>
+
+     <dxi-column
+      dataField="price"
+      caption="Price"
+      dataType="number"
+      [format]="{ formatter: formatRand }"
+      [allowSorting]="true"
+      [allowFiltering]="true">
+    </dxi-column>
+
+
+      <dxi-column
+        dataField="quantity"
+        caption="Quantity"
+        dataType="number"
+        [allowSorting]="true"
+        [allowFiltering]="true">
+      </dxi-column>
+
+      <dxi-column
+        dataField="createdDate"
+        caption="Created Date"
+        dataType="date"
+        format="shortDate"
+        [allowSorting]="true"
+        [allowFiltering]="true"
+        [visible]="false">
+      </dxi-column>
+
+     <dxi-column
+        dataField="status"
+        caption="Status"
+        dataType="string"
+        [allowSorting]="true"
+        [allowFiltering]="true"
+        [allowGrouping]="true"
+        cellTemplate="statusTemplate">
+      </dxi-column>
+
+
+      <div *dxTemplate="let data of 'statusTemplate'">
+        <span [class]="'status-badge ' + getStatusClass(data.value)">
+          {{ data.value }}
+        </span>
+      </div>
+
+      <div *dxTemplate="let data of 'activeTemplate'">
+        <span [class]="'active-badge ' + (data.value ? 'active' : 'inactive')">
+          {{ data.value ? 'Yes' : 'No' }}
+        </span>
+      </div>
+
+    </dx-data-grid>
+  </div>
+
+  <div class="grid-footer" *ngIf="!loading">
+    <div class="selected-info">
+      <span>Selected: {{ getSelectedRowsData().length }} items</span>
+    </div>
+  </div>
+</div>
+
